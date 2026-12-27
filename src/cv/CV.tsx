@@ -70,7 +70,7 @@ export function CV() {
         </section>
 
         <section className="mt-5">
-          <h2 className="headline text-[12pt]">Projets personnels</h2>
+          <h2 className="headline text-[12pt]">Projets</h2>
           <ul className="mt-2 space-y-3">
             {featured.map((p) => (
               <li key={p.slug} className="break-inside-avoid">
@@ -78,7 +78,7 @@ export function CV() {
                   <strong className="font-semibold">{p.name}</strong>
                   <span className="text-slate">
                     {' '}
-                    ({p.platform.toLowerCase()}, {p.started}). {p.status.label}.
+                    ({p.platform.toLowerCase()}, {p.started}). {p.role ? `${p.role}. ` : ''}{p.status.label}.
                   </span>
                 </p>
                 <p>{p.tagline}</p>

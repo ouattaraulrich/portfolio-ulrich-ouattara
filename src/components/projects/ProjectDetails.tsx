@@ -21,6 +21,12 @@ export function ProjectDetails({ project, on }: { project: Project; on: 'light' 
               <Status {...project.status} />
             </dd>
           </div>
+          {project.role && (
+            <div>
+              <dt className={`text-sm ${muted}`}>Mon rôle</dt>
+              <dd className="mt-1">{project.role}</dd>
+            </div>
+          )}
           <div>
             <dt className={`text-sm ${muted}`}>Activité</dt>
             <dd className="mt-1">
@@ -54,13 +60,13 @@ export function ProjectDetails({ project, on }: { project: Project; on: 'light' 
         <div className="mt-8 flex flex-wrap gap-3">
           {project.demo && (
             <Button href={project.demo} target="_blank" rel="noreferrer" on={on} className="h-11 px-5">
-              Ouvrir la démo
+              {project.demoLabel ?? 'Ouvrir la démo'}
               <ArrowUpRight className="size-4" aria-hidden />
             </Button>
           )}
           <Button href={project.repo} target="_blank" rel="noreferrer" on={on} variant={project.demo ? 'ghost' : 'solid'} className="h-11 px-5">
             <BrandIcon icon={siGithub} />
-            Code source
+            {project.repoLabel ?? 'Code source'}
           </Button>
         </div>
       </div>

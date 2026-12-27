@@ -5,11 +5,11 @@ import { Reveal } from './ui'
 // Dates are the first commit of each repository (GitHub API).
 const steps = [
   { date: 'Mars 2025', title: 'Premier site, à l’IUA', body: 'Un site vitrine de services informatiques avec ses formulaires, en HTML, CSS et JavaScript.', href: '#index-projets' },
-  { date: 'Octobre 2025', title: 'Djassa Market', body: 'Une boutique en une page, avec catalogue et panier.', href: '#index-projets' },
+  { date: 'Octobre 2025', title: 'Djassa', body: 'Une première boutique en une page, entièrement refaite en 3D en décembre 2026.', href: '#djassa' },
   { date: 'Décembre 2025', title: 'Memo', body: 'Premier projet PHP et MySQL avec plusieurs rôles et un circuit de validation.', href: '#memo' },
-  { date: 'Avril 2026', title: 'Nexora', body: 'Paiement en séquestre, Docker et déploiement continu vers Railway.', href: '#nexora' },
+  { date: 'Avril 2026', title: 'Nexora', body: 'Paiement en séquestre, Docker et mise en ligne automatisée.', href: '#nexora' },
   { date: 'Juillet 2026', title: 'Mes Dépenses et Weather App', body: 'Applications mobiles Flutter : stockage local, graphiques, cartes et géolocalisation.', href: '#mes-depenses' },
-  { date: 'Novembre 2026', title: 'QuizArena et WinIsland', body: 'Une application temps réel en ligne, et un premier pont entre Flutter et Windows écrit en C#.', href: '#quiz-arena' },
+  { date: 'Novembre 2026', title: 'QuizArena, Halo et UniBus', body: 'Un quiz en temps réel, une application Windows reliée à Flutter par un pont en C#, et le backend d’un projet d’équipe.', href: '#quiz-arena' },
   { date: 'Décembre 2026', title: 'Jarvis', body: 'Une interface de bureau séparée de son moteur par un protocole WebSocket documenté et testé.', href: '#jarvis' },
 ] as const
 
@@ -50,7 +50,7 @@ export function Journey() {
         <div className="lg:col-span-7 lg:col-start-6">
           <Reveal>
             <h3 className="headline text-3xl">Expériences</h3>
-            <p className="mt-2 text-slate">Le code de ces deux projets n’est pas sur mon GitHub.</p>
+            <p className="mt-2 text-slate">Le code de ces deux projets est privé.</p>
           </Reveal>
           <ul className="mt-8 space-y-4">
             {experiences.map((e) => (
@@ -77,7 +77,7 @@ export function Journey() {
           </ul>
 
           <Reveal className="mt-20">
-            <h3 className="headline text-3xl">Projets personnels</h3>
+            <h3 className="headline text-3xl">Projets</h3>
             <p className="mt-2 text-slate">Dans l’ordre de leur premier commit sur GitHub.</p>
           </Reveal>
           <ol className="relative mt-10">

@@ -1,4 +1,5 @@
-// Every fact below comes from the public repositories (README, code, commit history) as read on 2026-12-21.
+// Every fact below comes from the public repositories (README, code, commit history) as read on 2026-12-27.
+// Halo is the exception: the app's repository is private, so its facts come from its public site and release.
 
 export type Category = 'web' | 'mobile' | 'backend' | 'autre'
 export type StatusTone = 'live' | 'active' | 'done' | 'proto' | 'archive'
@@ -7,7 +8,12 @@ export interface Project {
   slug: string
   name: string
   repo: string
+  /** Button text when the repository is not the project's own source. */
+  repoLabel?: string
   demo?: string
+  demoLabel?: string
+  /** My part, for team projects. */
+  role?: string
   /** Year of the first commit, and month of the last push, from the GitHub API. */
   started: string
   lastPush: string
@@ -50,6 +56,7 @@ export const projects: Project[] = [
     slug: 'nexora',
     name: 'Nexora',
     repo: gh('nexora'),
+    demo: 'https://nexora-ci.onrender.com',
     started: '2026',
     lastPush: 'déc. 2026',
     categories: ['web', 'backend'],
@@ -63,10 +70,33 @@ export const projects: Project[] = [
       'Avis de 1 à 5 après une mission terminée',
       'Espace administrateur : validation des prestataires, catégories, utilisateurs',
       'Chatbot NexoBot relié à l’API OpenAI',
-      'Docker en local, migrations rejouables sans perte, déploiement Railway par GitHub Actions',
+      'Docker, migrations rejouables sans perte et mise en ligne sur Render',
     ],
-    stack: ['PHP 8.2', 'MySQL 8', 'Bootstrap 5', 'Docker', 'GitHub Actions', 'Railway'],
-    status: { label: 'En développement actif', tone: 'active' },
+    stack: ['PHP 8.2', 'MySQL 8', 'Bootstrap 5', 'Docker', 'GitHub Actions', 'Render'],
+    status: { label: 'En ligne', tone: 'live' },
+  },
+  {
+    slug: 'unibus',
+    name: 'UniBus',
+    repo: 'https://github.com/Lord-LEMEC/UniBus',
+    started: '2026',
+    lastPush: 'déc. 2026',
+    role: 'Backend, dans une équipe de 4',
+    categories: ['mobile', 'backend'],
+    platform: 'Application mobile et serveur',
+    tagline: 'Suivre son bus universitaire en temps réel.',
+    problem:
+      'Permettre aux étudiants de savoir où se trouve leur bus, et à l’administration de suivre les trajets et les incidents.',
+    features: [
+      'API NestJS avec trois rôles : étudiant, chauffeur, administrateur',
+      'Positions GPS reçues des chauffeurs et diffusées en direct avec Socket.IO',
+      'Lignes, arrêts et tracés géographiques avec PostGIS',
+      'Notifications push : départ, bus qui approche, trajet interrompu',
+      'Sessions protégées : Argon2id, JWT et jetons de renouvellement rotatifs',
+      'Tests de bout en bout de l’authentification et du cycle des trajets',
+    ],
+    stack: ['NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'PostGIS', 'Redis', 'Socket.IO', 'Firebase', 'Docker', 'Flutter'],
+    status: { label: 'En développement', tone: 'active' },
   },
   {
     slug: 'mes-depenses',
@@ -95,7 +125,7 @@ export const projects: Project[] = [
     name: 'Weather App',
     repo: gh('weather_app'),
     started: '2026',
-    lastPush: 'juil. 2026',
+    lastPush: 'déc. 2026',
     categories: ['mobile'],
     platform: 'Application mobile',
     tagline: 'La météo de n’importe quelle ville, avec un radar de pluie en direct.',
@@ -111,25 +141,29 @@ export const projects: Project[] = [
     status: { label: 'Terminé', tone: 'done' },
   },
   {
-    slug: 'dynamic-island',
-    name: 'WinIsland',
-    repo: gh('dynamic_island_windows'),
+    slug: 'halo',
+    name: 'Halo',
+    repo: gh('Halo'),
+    repoLabel: 'Code du site',
+    demo: 'https://halo-project-eight.vercel.app',
+    demoLabel: 'Voir le site',
     started: '2026',
-    lastPush: 'nov. 2026',
+    lastPush: 'déc. 2026',
     categories: ['autre'],
     platform: 'Application de bureau',
-    tagline: 'Une Dynamic Island pour Windows : une pilule en haut de l’écran qui affiche la musique, les minuteurs et le presse-papiers.',
+    tagline: 'Une île animée en haut de l’écran Windows : musique, notifications, minuteur et batterie.',
     problem:
       'Contrôler la musique et voir l’essentiel sans quitter l’application en cours.',
     features: [
       'Lecture en cours, pochette et commandes, lues depuis Windows par un pont en C#',
-      'Paroles synchronisées via LRCLIB, chargées seulement à la demande',
-      'Couleurs qui suivent le fond d’écran',
-      'Minuteur, liste de tâches et historique du presse-papiers',
-      'Batterie du casque Bluetooth et détection du plein écran',
+      'Notifications, minuteur, état de la batterie et tâches à heure fixe',
+      'Plusieurs écrans : l’île reste sur un moniteur ou suit la fenêtre active',
+      'Largeur, arrondi et halo lumineux réglables',
+      'Recherche quotidienne de mises à jour, installées en un clic',
+      'Installateur gratuit pour Windows 10 et 11, présenté sur un site dédié',
     ],
     stack: ['Flutter', 'Dart', 'C#', '.NET', 'WinRT'],
-    status: { label: 'Prototype', tone: 'proto' },
+    status: { label: 'Disponible, version 1.3.1', tone: 'live' },
   },
   {
     slug: 'jarvis',
@@ -175,17 +209,26 @@ export const projects: Project[] = [
   },
   {
     slug: 'djassa',
-    name: 'Djassa Market',
+    name: 'Djassa',
     repo: gh('Djassa-E-commerce'),
+    demo: 'https://djassa-nu.vercel.app',
     started: '2025',
-    lastPush: 'oct. 2025',
+    lastPush: 'déc. 2026',
     categories: ['web'],
-    platform: 'Maquette web',
-    tagline: 'Une vitrine de vente en ligne en une seule page, avec panier.',
-    problem: 'Premier exercice de boutique en ligne : catalogue par catégorie et panier.',
-    features: ['Catalogue par catégorie (téléphones, ordinateurs)', 'Ajout au panier', 'Fenêtre de connexion'],
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    status: { label: 'Premier projet', tone: 'archive' },
+    platform: 'Boutique en ligne, prototype',
+    tagline: 'Une boutique immersive où les objets se découvrent en 3D.',
+    problem:
+      'Reprendre mon premier exercice de boutique en ligne et en faire une vraie expérience d’achat. Les produits et les prix sont fictifs.',
+    features: [
+      'Objets en 3D dans la page, avec choix de la couleur',
+      'Recherche sans accents, filtre par catégorie et tri',
+      'Panier conservé dans le navigateur',
+      'Parcours de commande complet, sans paiement réel',
+      'Animations réduites si le visiteur le demande',
+      'Tests des prix, de la recherche et du panier',
+    ],
+    stack: ['React', 'TypeScript', 'Three.js', 'GSAP', 'Tailwind CSS', 'Zustand', 'Vite', 'Blender'],
+    status: { label: 'En ligne', tone: 'live' },
   },
   {
     slug: 'projet-iua',

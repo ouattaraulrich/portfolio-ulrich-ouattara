@@ -41,10 +41,10 @@ Le build produit un site 100 % statique, sans réécriture de routes à configur
 index.html, cv.html          Points d'entrée (SEO, Open Graph, JSON-LD Person)
 src/data/                    Toutes les informations affichées
   profile.ts                 Identité, formation, liens, navigation
-  projects.ts                Les 9 dépôts GitHub et ce que chacun fait réellement
+  projects.ts                Les projets et ce que chacun fait réellement
   skills.ts                  Compétences, avec le projet qui prouve chacune
 src/components/              Sections de la page (Nav, Hero, About, Skills, Journey, Contact, Footer)
-  Island.tsx                 La pilule animée du hero, inspirée du projet dynamic_island_windows
+  Island.tsx                 La pilule animée du hero, inspirée du projet Halo
   Orb.tsx                    L'orbe de Jarvis, avec ses états tirés de son README
   projects/                  Scènes des projets, démos interactives, index filtrable
   ui.tsx                     Bouton, cadres navigateur et téléphone, statut, apparition au scroll
@@ -61,4 +61,4 @@ Pour ajouter un projet, ajoutez une entrée dans `src/data/projects.ts` : il app
 - **Palette** : noir pur, blanc, gris froids. Les deux seuls accents viennent du drapeau ivoirien : l'orange `#F77F00` pour les liens et le focus clavier, le vert `#12B76A` pour le statut « En ligne ».
 - **Typographie** : Instrument Sans, police variable auto-hébergée. Son axe de largeur (`wdth` 86) donne aux grands titres leur allure resserrée.
 - **Mouvement** : une seule séquence au chargement (titre révélé mot à mot, pilule animée), un léger effet de parallaxe sur les captures, et des animations qui répondent aux actions du visiteur. `prefers-reduced-motion` est respecté partout.
-- **Honnêteté** : aucune statistique, aucun pourcentage de compétence. Chaque compétence affiche le projet public qui l'utilise, ou « Pas encore dans un projet public ».
+- **Honnêteté** : aucune statistique, aucun pourcentage de compétence. Chaque compétence affiche le projet qui l'utilise, ou « Pas encore dans un projet présenté ici ».

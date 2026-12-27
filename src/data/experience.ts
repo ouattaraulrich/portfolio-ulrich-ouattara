@@ -1,4 +1,4 @@
-// From the CV (CV_Ouattara_Ulrich_Developpeur_Web & Mobile 2.pdf, December 2026). Neither project has a public repository.
+// From the CV (CV_Ouattara_Ulrich_Developpeur_Web & Mobile 2.pdf, December 2026). Both repositories are private.
 export interface Experience {
   title: string
   kind: string

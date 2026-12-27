@@ -5,8 +5,8 @@ import { Reveal } from './ui'
 const domains = [
   {
     name: 'Interfaces utilisateur',
-    proof: 'Des écrans React animés avec Framer Motion pour QuizArena, et une pilule Flutter qui change de couleur avec le fond d’écran.',
-    links: [['QuizArena', '#quiz-arena'], ['WinIsland', '#dynamic-island']],
+    proof: 'Des écrans React animés avec Framer Motion pour QuizArena, une boutique en 3D et une île animée pour Windows.',
+    links: [['QuizArena', '#quiz-arena'], ['Djassa', '#djassa'], ['Halo', '#halo']],
   },
   {
     name: 'Applications mobiles',
@@ -15,8 +15,8 @@ const domains = [
   },
   {
     name: 'APIs et backend',
-    proof: 'Un paiement en séquestre où chaque mouvement d’argent est tracé, et des statistiques exposées en JSON.',
-    links: [['Nexora', '#nexora'], ['Memo', '#memo']],
+    proof: 'Une API NestJS qui diffuse la position des bus en direct, et un paiement en séquestre où chaque mouvement d’argent est tracé.',
+    links: [['UniBus', '#unibus'], ['Nexora', '#nexora']],
   },
   {
     name: 'Bases de données',

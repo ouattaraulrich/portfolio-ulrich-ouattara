@@ -8,7 +8,7 @@ import { BrandIcon, Status } from '../ui'
 type Filter = 'tous' | Category
 const filters: Filter[] = ['tous', 'web', 'mobile', 'backend', 'autre']
 // Projects that have their own scene above; the others link straight to GitHub.
-const archived = new Set(['djassa', 'projet-iua'])
+const archived = new Set(['projet-iua'])
 
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
@@ -38,7 +38,7 @@ export function ProjectIndex() {
               Tous les projets
             </h3>
             <p className="mt-4 max-w-[48ch] text-slate">
-              Les {projects.length} dépôts publics de mon GitHub, y compris mes premiers exercices. Cherchez par nom ou par technologie.
+              Mes {projects.length} projets, y compris mes premiers exercices. Cherchez par nom ou par technologie.
             </p>
           </div>
           <label className="relative block w-full lg:w-80">
@@ -103,11 +103,11 @@ export function ProjectIndex() {
                   <Status {...p.status} />
                   <span className="flex items-center gap-1">
                     {p.demo && (
-                      <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`Démo de ${p.name}`} className="grid size-9 place-items-center rounded-full transition-colors hover:bg-mist">
+                      <a href={p.demo} target="_blank" rel="noreferrer" aria-label={`${p.demoLabel ?? 'Démo'} : ${p.name}`} className="grid size-9 place-items-center rounded-full transition-colors hover:bg-mist">
                         <ArrowUpRight className="size-4" />
                       </a>
                     )}
-                    <a href={p.repo} target="_blank" rel="noreferrer" aria-label={`Code de ${p.name} sur GitHub`} className="grid size-9 place-items-center rounded-full transition-colors hover:bg-mist">
+                    <a href={p.repo} target="_blank" rel="noreferrer" aria-label={`${p.repoLabel ?? 'Code source'} : ${p.name}, sur GitHub`} className="grid size-9 place-items-center rounded-full transition-colors hover:bg-mist">
                       <BrandIcon icon={siGithub} />
                     </a>
                   </span>

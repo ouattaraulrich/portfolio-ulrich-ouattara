@@ -45,9 +45,9 @@ const peeks: Peek[] = [
   },
   {
     key: 'island',
-    target: '#dynamic-island',
+    target: '#halo',
     leading: <Equalizer className="text-orange" />,
-    title: 'WinIsland',
+    title: 'Halo',
     detail: 'Windows',
   },
   {

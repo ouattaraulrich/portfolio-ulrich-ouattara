@@ -5,6 +5,7 @@ const [raw] = process.argv.slice(2);
 const jobs = [
   ['quiz_home.png', 'quiz-arena.webp', 1800],
   ['nexora.png', 'nexora.webp', 1600],
+  ['djassa.png', 'djassa.webp', 1600],
   ['dep_accueil_sombre.png', 'depenses-accueil.webp', 720],
   ['dep_statistiques_sombre.png', 'depenses-stats.webp', 720],
   ['dep_ajout_sombre.png', 'depenses-ajout.webp', 720],

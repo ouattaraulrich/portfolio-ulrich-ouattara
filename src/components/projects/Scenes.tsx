@@ -3,6 +3,7 @@ import { useRef, type ReactNode } from 'react'
 import depensesAccueil from '../../assets/projects/depenses-accueil.webp'
 import depensesAjout from '../../assets/projects/depenses-ajout.webp'
 import depensesStats from '../../assets/projects/depenses-stats.webp'
+import djassaShot from '../../assets/projects/djassa.webp'
 import meteoCarte from '../../assets/projects/meteo-carte.webp'
 import meteoSombre from '../../assets/projects/meteo-sombre.webp'
 import nexoraShot from '../../assets/projects/nexora.webp'
@@ -86,6 +87,39 @@ export function NexoraScene() {
   )
 }
 
+const tripSteps = [
+  ['Le chauffeur démarre', 'Son téléphone envoie la position du bus pendant tout le trajet.'],
+  ['Le serveur vérifie et diffuse', 'L’API contrôle le trajet et la session, puis transmet la position en direct.'],
+  ['L’étudiant est prévenu', 'Il suit le bus sur la carte et reçoit une alerte quand il approche.'],
+] as const
+
+export function UniBusScene() {
+  const p = bySlug('unibus')
+  return (
+    <article id={p.slug} aria-label={p.name} className="bg-mist py-28 sm:py-40">
+      <div className="shell">
+        <Reveal>
+          <SceneTitle project={p} on="light" />
+        </Reveal>
+        <Reveal className="mt-20">
+          <h4 className="headline text-2xl">Le trajet d’une position</h4>
+          <ol className="mt-8 grid gap-10 md:grid-cols-3">
+            {tripSteps.map(([title, body]) => (
+              <li key={title} className="border-t-2 border-ink pt-6">
+                <p className="headline text-2xl">{title}</p>
+                <p className="mt-3 text-slate">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+        <div className="mt-20">
+          <ProjectDetails project={p} on="light" />
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export function MobileScene() {
   const dep = bySlug('mes-depenses')
   const meteo = bySlug('meteo')
@@ -146,7 +180,7 @@ export function MobileScene() {
 }
 
 export function DesktopScene() {
-  const island = bySlug('dynamic-island')
+  const island = bySlug('halo')
   const jarvis = bySlug('jarvis')
   return (
     <section aria-labelledby="desktop-title" className="bg-ink text-paper">
@@ -191,6 +225,27 @@ export function DesktopScene() {
         </div>
       </article>
     </section>
+  )
+}
+
+export function DjassaScene() {
+  const p = bySlug('djassa')
+  return (
+    <article id={p.slug} aria-label={p.name} className="overflow-hidden bg-paper py-28 sm:py-40">
+      <div className="shell">
+        <div className="grid items-end gap-14 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <SceneTitle project={p} on="light" />
+          </Reveal>
+          <Parallax distance={50} className="lg:col-span-7 lg:-mr-[6vw]">
+            <BrowserFrame src={djassaShot} width={1600} height={900} url="djassa-nu.vercel.app" alt="Page d’accueil de Djassa : un sac rouge en 3D devant le nom de la boutique" />
+          </Parallax>
+        </div>
+        <div className="mt-20">
+          <ProjectDetails project={p} on="light" />
+        </div>
+      </div>
+    </article>
   )
 }
 

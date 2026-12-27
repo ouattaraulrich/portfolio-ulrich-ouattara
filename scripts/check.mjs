@@ -20,7 +20,7 @@ for (const [name, w, hgt] of [['desktop', 1440, 900], ['tablet', 834, 1112], ['m
   await p.screenshot({ path: `${out}/${name}-hero.png` })
   await scrollThrough(p)
   // Viewport shots per section: full-page captures mis-stitch scroll-linked layouts.
-  for (const id of ['a-propos', 'quiz-arena', 'nexora', 'mes-depenses', 'meteo', 'dynamic-island', 'jarvis', 'memo', 'index-projets', 'competences', 'parcours', 'contact']) {
+  for (const id of ['a-propos', 'quiz-arena', 'nexora', 'unibus', 'mes-depenses', 'meteo', 'halo', 'jarvis', 'djassa', 'memo', 'index-projets', 'competences', 'parcours', 'contact']) {
     await p.evaluate((id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id)
     await p.waitForTimeout(700)
     await p.screenshot({ path: `${out}/${name}-${id}.png` })

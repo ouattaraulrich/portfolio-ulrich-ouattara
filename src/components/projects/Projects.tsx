@@ -1,6 +1,6 @@
 import { Reveal } from '../ui'
 import { ProjectIndex } from './ProjectIndex'
-import { DesktopScene, MemoScene, MobileScene, NexoraScene, QuizArenaScene } from './Scenes'
+import { DesktopScene, DjassaScene, MemoScene, MobileScene, NexoraScene, QuizArenaScene, UniBusScene } from './Scenes'
 
 export function Projects() {
   return (
@@ -14,7 +14,7 @@ export function Projects() {
           </Reveal>
           <Reveal className="lg:col-span-4" delay={0.1}>
             <p className="text-slate">
-              Chaque projet ci-dessous est un dépôt public. Les fonctionnalités décrites sont celles que l’on trouve dans le code et la documentation.
+              Les fonctionnalités décrites sont celles que l’on trouve dans le code et la documentation. Le code est public, sauf celui de l’application Halo.
             </p>
             <a href="#index-projets" className="mt-4 inline-block font-medium text-orange-deep underline-offset-4 hover:underline">
               Voir la liste complète et filtrer
@@ -24,8 +24,10 @@ export function Projects() {
       </div>
       <QuizArenaScene />
       <NexoraScene />
+      <UniBusScene />
       <MobileScene />
       <DesktopScene />
+      <DjassaScene />
       <MemoScene />
       <ProjectIndex />
     </section>
