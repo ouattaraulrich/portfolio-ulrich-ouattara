@@ -62,7 +62,7 @@ export function NexoraScene() {
             <SceneTitle project={p} on="light" />
           </Reveal>
           <Parallax distance={50} className="lg:col-span-7 lg:-mr-[6vw]">
-            <BrowserFrame src={nexoraShot} width={1600} height={729} url="nexora, espace client" alt="Tableau de bord client de Nexora : portefeuille, commandes et historique" />
+            <BrowserFrame src={nexoraShot} width={1600} height={900} url="nexora-ci.onrender.com" alt="Page d’accueil de Nexora : recherche d’un prestataire et exemple de commande payée en séquestre" />
           </Parallax>
         </div>
 
