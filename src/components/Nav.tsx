@@ -66,7 +66,10 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <a
-              href="/cv.html"
+              href={profile.cv}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Mon CV (PDF)"
               className="hidden h-8 items-center gap-1.5 rounded-full bg-paper px-3.5 text-[0.82rem] font-medium text-ink transition-colors hover:bg-mist sm:inline-flex"
             >
               <Download className="size-3.5" aria-hidden />
@@ -109,9 +112,9 @@ export function Nav() {
                 </motion.li>
               ))}
               <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="mt-8">
-                <a href="/cv.html" className="inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 font-medium text-ink">
+                <a href={profile.cv} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 font-medium text-ink">
                   <Download className="size-4" aria-hidden />
-                  Télécharger mon CV
+                  Voir mon CV
                 </a>
               </motion.li>
             </ul>

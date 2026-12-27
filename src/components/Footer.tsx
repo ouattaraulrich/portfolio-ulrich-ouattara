@@ -21,7 +21,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <a href="/cv.html" className="transition-colors hover:text-white">
+              <a href={profile.cv} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
                 CV
               </a>
             </li>

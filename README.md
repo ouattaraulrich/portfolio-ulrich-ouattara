@@ -1,6 +1,6 @@
 # Portfolio d'Ulrich Ouattara
 
-Site personnel : React 19, TypeScript strict, Vite 8, Tailwind CSS 4, Motion. Deux pages statiques : le portfolio (`index.html`) et un CV imprimable (`cv.html`).
+Site personnel : React 19, TypeScript strict, Vite 8, Tailwind CSS 4, Motion. Une page statique, et le CV en PDF (`public/CV_Ulrich_Ouattara.pdf`).
 
 ## Lancer le projet
 
@@ -23,7 +23,7 @@ npm run dev                  # http://localhost:5173
 Le formulaire n'apparaît que s'il peut envoyer un message. Sinon, la section Contact renvoie vers GitHub.
 
 - `VITE_CONTACT_ENDPOINT` : URL d'un formulaire [Formspree](https://formspree.io), ou de tout service qui accepte un POST JSON `{ name, email, message }`. Les messages arrivent alors dans votre boîte mail.
-- `VITE_CONTACT_EMAIL` : remplace l'adresse par défaut (`ouattaraulrich08@gmail.com`, dans `src/data/profile.ts`). Sans point d'envoi, le formulaire ouvre la messagerie du visiteur avec le message prérempli. Cette adresse s'affiche publiquement sur le site et dans le CV.
+- `VITE_CONTACT_EMAIL` : remplace l'adresse par défaut (`ouattaraulrich08@gmail.com`, dans `src/data/profile.ts`). Sans point d'envoi, le formulaire ouvre la messagerie du visiteur avec le message prérempli. Cette adresse s'affiche publiquement sur le site.
 
 Validation côté navigateur, champ piège anti-robots, délai maximal de 15 s, messages d'erreur explicites (réseau, limite d'envoi, erreur serveur).
 
@@ -38,7 +38,7 @@ Le build produit un site 100 % statique, sans réécriture de routes à configur
 ## Structure
 
 ```
-index.html, cv.html          Points d'entrée (SEO, Open Graph, JSON-LD Person)
+index.html                   Point d'entrée (SEO, Open Graph, JSON-LD Person)
 src/data/                    Toutes les informations affichées
   profile.ts                 Identité, formation, liens, navigation
   projects.ts                Les projets et ce que chacun fait réellement
@@ -49,12 +49,12 @@ src/components/              Sections de la page (Nav, Hero, About, Skills, Jour
   projects/                  Scènes des projets, démos interactives, index filtrable
   ui.tsx                     Bouton, cadres navigateur et téléphone, statut, apparition au scroll
 src/lib/contact.ts           Validation et envoi du formulaire (+ contact.test.ts)
-src/cv/                      Page CV, à enregistrer en PDF via l'impression du navigateur
+public/CV_Ulrich_Ouattara.pdf  CV ouvert par le site. Pour le mettre à jour, remplacez le fichier sans changer son nom
 src/assets/projects/         Captures en WebP : écrans des dépôts et capture de la démo QuizArena
 scripts/                     Optimisation des images, vérification dans le navigateur
 ```
 
-Pour ajouter un projet, ajoutez une entrée dans `src/data/projects.ts` : il apparaît dans l'index, les filtres, la recherche et le CV.
+Pour ajouter un projet, ajoutez une entrée dans `src/data/projects.ts` : il apparaît dans l'index, les filtres et la recherche. Le CV en PDF se met à jour à part.
 
 ## Choix de conception
 

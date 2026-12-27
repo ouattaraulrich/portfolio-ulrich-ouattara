@@ -15,8 +15,11 @@ export const profile = {
   languages: [
     { name: 'Français', level: 'Courant' },
     { name: 'Anglais', level: 'Notions' },
+    { name: 'Espagnol', level: 'Notions' },
   ],
   github: 'https://github.com/ouattaraulrich',
+  /** File in public/. To update the CV, replace it and keep the name. */
+  cv: '/CV_Ulrich_Ouattara.pdf',
   githubHandle: 'ouattaraulrich',
   goal: 'Devenir un développeur web et mobile capable de concevoir des applications modernes, évolutives et performantes.',
 } as const

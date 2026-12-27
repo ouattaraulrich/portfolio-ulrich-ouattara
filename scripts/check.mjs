@@ -58,11 +58,8 @@ if (await p.locator('form').count()) {
   await p.locator('#contact').screenshot({ path: `${out}/contact-sent.png` })
 } else console.log('contact: no form (not configured)')
 
-const cv = await b.newPage({ viewport: { width: 1000, height: 1200 } })
-cv.on('pageerror', (e) => errors.push(`cv: ${e.message}`))
-await cv.goto(base.replace(/\/$/, '') + '/cv.html', { waitUntil: 'networkidle' })
-await cv.screenshot({ path: `${out}/cv.png`, fullPage: true })
-await cv.pdf?.({ path: `${out}/cv.pdf`, format: 'A4' }).catch(() => {})
+const cv = await fetch(new URL('/CV_Ulrich_Ouattara.pdf', base))
+console.log('cv:', cv.status, cv.headers.get('content-type'))
 
 console.log('errors:', errors)
 await b.close()
